@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { formatNrr } from '@cricket/shared';
+import { formatNrr, BRAND } from '@cricket/shared';
 import { useApi } from '@cricket/client';
 import { api } from '../lib/runtime.js';
 import MatchCard from '../components/MatchCard.jsx';
@@ -105,7 +105,7 @@ export function TeamPage() {
 
       {t.history && (
         <>
-          <SectionTitle>History <span className="text-xs font-normal text-slate-500">· earlier MPL seasons</span></SectionTitle>
+          <SectionTitle>History <span className="text-xs font-normal text-slate-500">· earlier {BRAND.shortName} seasons</span></SectionTitle>
           <Card className="grid grid-cols-4 divide-x divide-y divide-slate-100 text-center sm:grid-cols-8">
             {[['Seasons', t.history.summary.seasons], ['Titles', t.history.summary.titles], ['Finals', t.history.summary.finals], ['Matches', t.history.summary.matches || '-'],
               ['Won', t.history.summary.won || '-'], ['Win %', t.history.summary.winPct ?? '-'], ['Best finish', t.history.summary.bestFinish ?? '-'], ['Highest', t.history.summary.highestScore ?? '-']].map(([k, v]) => (

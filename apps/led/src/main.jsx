@@ -4,7 +4,7 @@
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createApi, createLiveConnection, ErrorBoundary, useConnectionStatus, useLiveMatch } from '@cricket/client';
-import { BRAND, fixed, studioCredit } from '@cricket/shared';
+import { BRAND, brandFull, fixed, studioCredit } from '@cricket/shared';
 import './index.css';
 
 const api = createApi();
@@ -91,7 +91,7 @@ function Board({ view, envelope, tournament }) {
     const toss = view.match?.toss;
     return (
       <div className="flex h-full flex-col items-center justify-center gap-[3vh] text-center">
-        <img src={`${import.meta.env.BASE_URL}${BRAND.logo}`} alt="" className="h-[26vh] w-[26vh]" />
+        <img src={`${import.meta.env.BASE_URL}${BRAND.logo}`} alt="" className="h-[24vh] w-auto" />
         <p className="text-[6vh] font-bold uppercase text-white/70">{tournament?.name}</p>
         <p className="text-[11vh] font-black uppercase leading-none">{teams[view.match.teamA]?.name} <span className="text-white/40">v</span> {teams[view.match.teamB]?.name}</p>
         {toss && <p className="text-[5vh] text-yellow-300">{teams[toss.winner]?.name} won the toss · chose to {toss.decision}</p>}
@@ -106,7 +106,7 @@ function Board({ view, envelope, tournament }) {
   return (
     <div className="flex h-full flex-col px-[3vw] py-[2.5vh]">
       <div className="flex items-center justify-between text-[3.6vh] font-bold uppercase tracking-wide text-white/60">
-        <span className="flex items-center gap-[1vw]"><img src={`${import.meta.env.BASE_URL}${BRAND.logoSmall}`} alt="" className="h-[6vh] w-[6vh]" />{tournament?.shortName || tournament?.name} · {view.match.category ? `${view.match.category.name} ` : ''}Match {view.match.number}</span>
+        <span className="flex items-center gap-[1vw]"><img src={`${import.meta.env.BASE_URL}${BRAND.logoSmall}`} alt="" className="h-[6vh] w-auto" />{tournament?.shortName || tournament?.name} · {view.match.category ? `${view.match.category.name} ` : ''}Match {view.match.number}</span>
         <span>{teams[view.match.teamA]?.shortName} v {teams[view.match.teamB]?.shortName}</span>
       </div>
 
@@ -170,8 +170,8 @@ function App() {
     <div className="relative h-full">
       {!id && (
         <div className="flex h-full flex-col items-center justify-center gap-[3vh] text-center">
-          <img src={`${import.meta.env.BASE_URL}${BRAND.logo}`} alt="" className="h-[42vh] w-[42vh]" />
-          <p className="text-[7vh] font-black uppercase leading-none text-white/85">{tournament?.name || BRAND.name}</p>
+          <img src={`${import.meta.env.BASE_URL}${BRAND.logo}`} alt="" className="h-[38vh] w-auto max-w-[80vw]" />
+          <p className="text-[7vh] font-black uppercase leading-none text-white/85">{tournament?.name || brandFull()}</p>
           <p className="text-[4vh] text-white/50">Waiting for the next match…</p>
           <p className="absolute bottom-[2vh] text-[2.2vh] tracking-widest text-white/30">{studioCredit()}</p>
         </div>

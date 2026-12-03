@@ -5,6 +5,7 @@ import { api } from '../lib/runtime.js';
 import { Avatar, Card, Empty, ErrorState, SectionTitle, Spinner } from '../components/ui.jsx';
 import { fmtDate, num } from '../lib/format.js';
 import { CatLink, useCategory, useCategoryGuard } from '../lib/category.jsx';
+import { BRAND } from '@cricket/shared';
 
 const ROLE = { batter: 'Batter', bowler: 'Bowler', allrounder: 'All-rounder', wicketkeeper: 'Wicket-keeper' };
 const typeOf = (p) => p.playerType || ROLE[p.role];
@@ -126,7 +127,7 @@ function SeasonTable({ seasons }) {
             ))}
           </tbody>
         </table>
-        <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500">From imported MPL records{seasons.some((s) => s.source === 'scored') ? ' and seasons scored in this system' : ''}.</p>
+        <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500">From imported {BRAND.shortName} records{seasons.some((s) => s.source === 'scored') ? ' and seasons scored in this system' : ''}.</p>
       </Card>
     </>
   );

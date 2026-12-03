@@ -3,7 +3,7 @@ import { useConnectionStatus } from '@cricket/client';
 import { live } from '../lib/runtime.js';
 
 const VARIANTS = {
-  primary: 'bg-teal-700 text-white hover:bg-teal-800 disabled:bg-teal-700/50',
+  primary: 'bg-brand text-white hover:brightness-110 disabled:bg-brand/50 disabled:hover:brightness-100',
   secondary: 'bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 disabled:text-slate-400',
   danger: 'bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600/50',
   ghost: 'text-slate-700 hover:bg-slate-100',
@@ -28,7 +28,7 @@ export function Field({ label, hint, children, className = '' }) {
   );
 }
 
-const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 disabled:bg-slate-100';
+const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:bg-slate-100';
 export const Input = (props) => <input className={inputCls} {...props} />;
 export const Select = ({ children, ...props }) => <select className={inputCls} {...props}>{children}</select>;
 export const Textarea = (props) => <textarea className={inputCls} rows={3} {...props} />;
@@ -99,7 +99,7 @@ export function StatusBadge({ status }) {
 }
 
 export function Spinner() {
-  return <div className="flex justify-center py-12"><span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-teal-700" /></div>;
+  return <div className="flex justify-center py-12"><span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-brand" /></div>;
 }
 
 export function ErrorBox({ error, onRetry }) {

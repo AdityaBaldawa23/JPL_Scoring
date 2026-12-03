@@ -3,23 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f766e" />
-    <meta name="description" content="%BRAND_NAME% Season %BRAND_SEASON% — live scores, fixtures, results, points table and statistics." />
+    <meta name="theme-color" content="%BRAND_PRIMARY%" />
+    <meta name="description" content="%BRAND_FULL% (%BRAND_SHORT%) — live scores, fixtures, results, points table and statistics." />
+    <meta name="application-name" content="%BRAND_SHORT%" />
+    <meta name="apple-mobile-web-app-title" content="%BRAND_SHORT%" />
+    <meta property="og:title" content="%BRAND_FULL%" />
+    <meta property="og:description" content="Live scores, fixtures, results, points table and statistics." />
     <link rel="icon" type="image/png" href="/favicon-32.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" as="image" href="/%BRAND_LOGO%" />
+    %BRAND_PRELOAD%
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>%BRAND_NAME% %BRAND_YEAR%</title>
+    <title>%BRAND_FULL%</title>
     <link rel="stylesheet" href="/boot.css" />
   </head>
   <body>
-    <!-- Launch loader: shown on app launch only (removed by src/lib/boot.js), never on navigation. -->
-    <div id="boot" role="status" aria-label="Loading %BRAND_NAME%" style="background: %BRAND_LAUNCH_BG%">
-      <img class="boot-logo" src="/%BRAND_LOGO%" alt="" width="176" height="176" />
-      <p class="boot-name">%BRAND_NAME%</p>
-      <p class="boot-season">Season %BRAND_SEASON%</p>
-      <div class="boot-bar"><span></span></div>
+    <!-- Launch loader: shown on app launch only (removed by src/lib/boot.js), never on navigation.
+         Partners come from packages/shared/src/partners.js (see vite.config.js). -->
+    <div id="boot" role="status" aria-label="Loading %BRAND_FULL%" style="background: %BRAND_LAUNCH_BG%">
+      <div class="boot-stage">
+        %BRAND_PARTNERS%
+        <img class="boot-logo" src="/%BRAND_LOGO%" alt="%BRAND_FULL%" width="320" height="177" />
+        <p class="boot-name">%BRAND_NAME%</p>
+        <p class="boot-season">Season %BRAND_SEASON%</p>
+        <div class="boot-bar"><span></span></div>
+        <p class="boot-loading">Loading…</p>
+      </div>
       <p class="boot-credit">%BRAND_CREDIT%</p>
     </div>
     <div id="root"></div>

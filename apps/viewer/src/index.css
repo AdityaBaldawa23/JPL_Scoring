@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #0f766e;
-  --accent: #f59e0b;
+  --brand: #7a1426; /* BRAND.primaryColor (JPL maroon); the tournament settings override it at runtime */
+  --accent: #e0a10b; /* BRAND.accentColor (JPL gold) */
   color-scheme: light;
 }
 

@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router';
 import { ErrorBoundary, useConnectionStatus } from '@cricket/client';
-import { BRAND, studioCredit } from '@cricket/shared';
+import { BRAND, ORGANISERS, sponsorGroups, studioCredit } from '@cricket/shared';
 import { api, live } from '../lib/runtime.js';
 import { useTournament } from '../lib/tournament.jsx';
 import { useCategory } from '../lib/category.jsx';
+
+// Footer credit: the highest-tier sponsor (the title sponsor) and the organiser.
+const LEAD_SPONSOR = sponsorGroups()[0]?.items[0] || null;
+const ORGANISER = ORGANISERS[0] || null;
 
 const NAV = [
   { to: '', label: 'Home', icon: 'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z' },
@@ -39,18 +43,34 @@ function LivePill() {
   );
 }
 
+/** Tournament-wide pages (not per category): Sponsors and Rules & Regulations. */
+function InfoLinks({ className = 'flex' }) {
+  const link = ({ isActive }) => `whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${isActive ? 'bg-white text-brand' : 'text-white/85 hover:bg-white/10 hover:text-white'}`;
+  return (
+    <nav aria-label="Tournament information" className={`shrink-0 items-center gap-0.5 ${className}`}>
+      <NavLink to="/sponsors" className={link}>Sponsors</NavLink>
+      <NavLink to="/rules" className={link} aria-label="Rules and Regulations">
+        <span className="sm:hidden">Rules</span><span className="hidden sm:inline">Rules &amp; Regulations</span>
+      </NavLink>
+    </nav>
+  );
+}
+
 /** Men's / Ladies / Kids. Switching keeps the section (table, stats, …) but leaves detail pages. */
 function CategorySwitcher({ ctx }) {
   const { pathname } = useLocation();
   const section = pathname.split('/')[2] || '';
   return (
-    <div className="mx-auto flex max-w-5xl gap-1 px-4 pb-2" role="tablist" aria-label="Category">
-      {ctx.categories.map((c) => (
-        <Link key={c.key} role="tab" aria-selected={c.key === ctx.key} to={`/${c.key}${section ? `/${section}` : ''}`}
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${c.key === ctx.key ? 'bg-white text-brand' : 'bg-white/10 text-white hover:bg-white/20'}`}>
-          {c.name}
-        </Link>
-      ))}
+    <div className="mx-auto flex max-w-5xl items-center gap-1 px-4 pb-2">
+      <div className="flex min-w-0 gap-1" role="tablist" aria-label="Category">
+        {ctx.categories.map((c) => (
+          <Link key={c.key} role="tab" aria-selected={c.key === ctx.key} to={`/${c.key}${section ? `/${section}` : ''}`}
+            className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${c.key === ctx.key ? 'bg-white text-brand' : 'bg-white/10 text-white hover:bg-white/20'}`}>
+            {c.name}
+          </Link>
+        ))}
+      </div>
+      <InfoLinks className="ml-auto flex" />
     </div>
   );
 }
@@ -79,8 +99,10 @@ export default function Layout() {
       <header className="pt-safe sticky top-0 z-30 bg-brand text-white shadow">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
           <Link to="/" className="flex min-w-0 items-center gap-2">
-            {/* A logo set in Settings wins; otherwise the official MPL logo bundled with the app. */}
-            <img src={t?.logoUrl || `/${BRAND.logoSmall}`} alt="" width="36" height="36" className="h-9 w-9 shrink-0 object-contain" />
+            {/* A logo set in Settings wins; otherwise the official JPL 5 logo bundled with the app (wide). */}
+            {t?.logoUrl
+              ? <img src={t.logoUrl} alt="" width="36" height="36" className="h-9 w-9 shrink-0 object-contain" />
+              : <img src={`/${BRAND.logoSmall}`} alt="" width={Math.round(40 * BRAND.logoAspect)} height="40" className="h-10 w-auto shrink-0" />}
             <span className="truncate font-semibold tracking-tight">{t?.name || BRAND.name}</span>
           </Link>
           {ctx && (
@@ -93,17 +115,29 @@ export default function Layout() {
               <NavLink to={to('/players')} className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-white/20' : 'hover:bg-white/10'}`}>Players</NavLink>
             </nav>
           )}
-          <span className={ctx ? 'ml-auto md:ml-2' : 'ml-auto'}><LivePill /></span>
+          {!ctx && <InfoLinks className="ml-auto hidden sm:flex" />}
+          <span className={ctx ? 'ml-auto md:ml-2' : 'ml-auto sm:ml-1'}><LivePill /></span>
         </div>
-        {ctx && <CategorySwitcher ctx={ctx} />}
+        {ctx ? <CategorySwitcher ctx={ctx} /> : <div className="mx-auto max-w-5xl px-4 pb-2 sm:hidden"><InfoLinks className="-ml-2.5 flex" /></div>}
         <ConnectionBanner />
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-4">
         <ErrorBoundary key={pathname}><Outlet /></ErrorBoundary>
       </main>
-      <footer className="mx-auto max-w-5xl px-4 pb-4 pt-2 text-center text-[11px] text-slate-400">
-        {BRAND.name} · Season {BRAND.season} · App {studioCredit()}
+      <footer className="mx-auto max-w-5xl space-y-1 px-4 pb-4 pt-2 text-center text-[11px] text-slate-400">
+        <p className="space-x-3 font-medium text-slate-500">
+          <Link to="/sponsors" className="hover:text-brand">Sponsors</Link>
+          <Link to="/rules" className="hover:text-brand">Rules &amp; Regulations</Link>
+        </p>
+        {(LEAD_SPONSOR || ORGANISER) && (
+          <p>
+            {LEAD_SPONSOR && <>{LEAD_SPONSOR.designation}: <span className="text-slate-500">{LEAD_SPONSOR.name}</span></>}
+            {LEAD_SPONSOR && ORGANISER && ' · '}
+            {ORGANISER && <>Organised by <span className="text-slate-500">{ORGANISER.name}</span></>}
+          </p>
+        )}
+        <p>{BRAND.name} · Season {BRAND.season} · App {studioCredit()}</p>
       </footer>
 
       {ctx && (

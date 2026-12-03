@@ -6,7 +6,7 @@ import './index.css';
 import { AuthProvider, RequireAuth, useAuth } from './lib/auth.jsx';
 import { ConnectionPill, ToastProvider } from './components/ui.jsx';
 import { CategoryProvider, CategorySelect } from './lib/category.jsx';
-import { BRAND } from '@cricket/shared';
+import { BRAND, brandShort } from '@cricket/shared';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import ScoringConsole from './pages/ScoringConsole.jsx';
@@ -27,8 +27,8 @@ function Shell() {
       <header className="bg-slate-900 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-4 py-2">
           <span className="mr-3 flex items-center gap-2 font-bold">
-            <img src={`${import.meta.env.BASE_URL}${BRAND.logoSmall}`} alt="" width="28" height="28" className="h-7 w-7" />
-            {BRAND.shortName} Scorer
+            <img src={`${import.meta.env.BASE_URL}${BRAND.logoSmall}`} alt="" width={Math.round(32 * BRAND.logoAspect)} height="32" className="h-8 w-auto" />
+            {brandShort()} Scorer
           </span>
           <span className="mr-2"><CategorySelect /></span>
           <NavLink to="/" end className={link}>Matches</NavLink>

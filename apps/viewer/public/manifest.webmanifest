@@ -1,14 +1,14 @@
 {
-  "name": "Maheshwari Premier League",
-  "short_name": "MPL 21",
-  "description": "Maheshwari Premier League Season 21 — ball-by-ball live scores, commentary, points table and statistics.",
+  "name": "Jain Premier League Season 5",
+  "short_name": "JPL 5",
+  "description": "Jain Premier League Season 5 — ball-by-ball live scores, commentary, points table and statistics. Title sponsor: Sanjay Ghodawat Group. Organised by Yuva Shakti Jain Foundation.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b0b0b",
-  "theme_color": "#0f766e",
+  "theme_color": "#7a1426",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -1,7 +1,8 @@
 # Cricket Scoring System
 
 A complete scoring system for **one league season with three independent categories — Men's,
-Ladies and Kids** (MPL Season 21): a fast scorer console, an LED scoreboard updated after every
+Ladies and Kids** (**Jain Premier League Season 5 — JPL 5**; title sponsor Sanjay Ghodawat
+Group, organised by Yuva Shakti Jain Foundation): a fast scorer console, an LED scoreboard updated after every
 ball, a public website and Android app, and automatic points tables, NRR and statistics per
 category. Category data is never combined; only one match can be live across all categories.
 
@@ -36,7 +37,7 @@ Phone numbers are never imported; age is kept for administrators only. The "Prev
 text becomes two separate records — last season, and all seasons before it. Re-importing the same
 file changes nothing. The auction system is not needed during matches.
 
-**Admin → History**: import earlier MPL seasons (player and team rows per season; CSV / XLSX /
+**Admin → History**: import earlier seasons (player and team rows per season; CSV / XLSX /
 JSON) with column, season and category mapping, a preview, admin-chosen identity links, and undo.
 They appear on player and team profiles and in each category's Tournament Centre.
 

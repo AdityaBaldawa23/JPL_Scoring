@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { BRAND } from '@cricket/shared';
+import { BRAND, brandFull } from '@cricket/shared';
 import { api } from './runtime.js';
 import { bootReady } from './boot.js';
 
@@ -11,8 +11,8 @@ function applyBranding(t) {
   const root = document.documentElement;
   if (t.primaryColor) root.style.setProperty('--brand', t.primaryColor);
   if (t.accentColor) root.style.setProperty('--accent', t.accentColor);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.primaryColor || '#0f766e');
-  document.title = t.name || BRAND.name;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.primaryColor || BRAND.primaryColor);
+  document.title = t.name || brandFull();
 }
 
 /** Tournament info + branding. Cached locally so the app brands itself instantly, even offline. */

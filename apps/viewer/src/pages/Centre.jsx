@@ -1,6 +1,6 @@
 // Tournament Centre: one category's totals, records and leaderboards. Tables and tiles only.
 import { useEffect } from 'react';
-import { formatNrr } from '@cricket/shared';
+import { formatNrr, BRAND } from '@cricket/shared';
 import { useApi } from '@cricket/client';
 import { api, live } from '../lib/runtime.js';
 import { CatLink, useCategory } from '../lib/category.jsx';
@@ -153,7 +153,7 @@ function PreviousSeasons() {
     <>
       <SectionTitle>Previous seasons</SectionTitle>
       {!data ? <Spinner /> : !data.available ? (
-        <Card className="p-4 text-sm text-slate-500">Earlier MPL seasons of the {category?.name} tournament appear here once their records have been imported.</Card>
+        <Card className="p-4 text-sm text-slate-500">Earlier {BRAND.shortName} seasons of the {category?.name} tournament appear here once their records have been imported.</Card>
       ) : (
         <>
           <Card className="overflow-x-auto">

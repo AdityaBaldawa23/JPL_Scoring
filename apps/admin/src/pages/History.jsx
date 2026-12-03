@@ -1,8 +1,8 @@
-// Historical MPL records: upload → map columns → seasons & categories → validate → preview →
+// Historical league records: upload → map columns → seasons & categories → validate → preview →
 // identity choices → confirm → summary, plus the list of imports with undo.
 // Nothing is written until "Confirm import", and only exactly what was previewed.
 import { useEffect, useMemo, useState } from 'react';
-import { performanceText } from '@cricket/shared';
+import { performanceText, BRAND } from '@cricket/shared';
 import { useApi } from '@cricket/client';
 import { api } from '../lib/runtime.js';
 import { useCategory } from '../lib/category.jsx';
@@ -133,7 +133,7 @@ export default function History() {
           {mapping.year && !mapping.season && (
             <div className="flex flex-wrap items-end gap-2 text-sm">
               <Field label="Year"><Input type="number" value={yearMap.year} onChange={(e) => setYearMap({ ...yearMap, year: e.target.value })} /></Field>
-              <span className="pb-2">is MPL season</span>
+              <span className="pb-2">is {BRAND.shortName} season</span>
               <Field label="Season"><Input type="number" value={yearMap.season} onChange={(e) => setYearMap({ ...yearMap, season: e.target.value })} /></Field>
             </div>
           )}

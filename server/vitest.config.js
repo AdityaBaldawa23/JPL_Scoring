@@ -11,6 +11,8 @@ export default defineConfig({
       NODE_ENV: 'test',
       JWT_SECRET: 'test-secret-test-secret-test-secret-123',
       SERVE_STATIC: 'false',
+      // The test fixtures are Season 21 data (previous season 20): start the test database there.
+      TOURNAMENT_SEASON: '21',
     },
   },
 });

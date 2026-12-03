@@ -1,4 +1,5 @@
-import { CatLink } from '../lib/category.jsx';
+import { Link } from 'react-router';
+import { CatLink, lastCategory } from '../lib/category.jsx';
 
 export function Card({ className = '', children, ...rest }) {
   return <div className={`rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 ${className}`} {...rest}>{children}</div>;
@@ -122,4 +123,19 @@ export function Tabs({ tabs, value, onChange }) {
 
 export function PlayerLink({ id, children, className = '' }) {
   return <CatLink to={`/players/${id}`} className={`hover:text-brand hover:underline ${className}`}>{children}</CatLink>;
+}
+
+/** Header of a tournament-wide information page (Sponsors, Rules): back link, eyebrow, title, intro. */
+export function InfoPageHeader({ eyebrow, title, children }) {
+  const key = lastCategory();
+  return (
+    <div className="mb-5">
+      <Link to={key ? `/${key}` : '/'} className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-brand">
+        <span aria-hidden="true">←</span> Back to scores
+      </Link>
+      {eyebrow && <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">{eyebrow}</p>}
+      <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
+      {children && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">{children}</p>}
+    </div>
+  );
 }

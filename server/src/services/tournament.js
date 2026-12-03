@@ -1,6 +1,10 @@
+import { BRAND, brandFull, brandShort } from '@cricket/shared';
 import { Tournament } from '../models/index.js';
 
 let cached = null;
+
+/** Season of a new database: TOURNAMENT_SEASON, else the league's season from the branding config. */
+const firstSeason = () => Number.parseInt(process.env.TOURNAMENT_SEASON, 10) || BRAND.season;
 
 /** The tournament document, created with defaults on first access. */
 export async function getTournament() {
@@ -9,7 +13,20 @@ export async function getTournament() {
   if (!t) {
     await Tournament.updateOne(
       { key: 'main' },
-      { $setOnInsert: { key: 'main', name: process.env.TOURNAMENT_NAME || 'Cricket Tournament' } },
+      // First boot of a NEW database only ($setOnInsert): start with the league's branding and
+      // season (packages/shared/src/branding.js; TOURNAMENT_SEASON overrides the season). An existing tournament document is never changed;
+      // Admin → Settings edits name, short name, season label and colours afterwards.
+      {
+        $setOnInsert: {
+          key: 'main',
+          name: process.env.TOURNAMENT_NAME || brandFull(),
+          shortName: brandShort(),
+          season: String(firstSeason()),
+          currentSeason: firstSeason(),
+          primaryColor: BRAND.primaryColor,
+          accentColor: BRAND.accentColor,
+        },
+      },
       { upsert: true },
     );
     t = await Tournament.findOne({ key: 'main' }).lean();
